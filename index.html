@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1729">
+<title>GLOBAL BUSINESS WALLET</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#08111f;--panel:#101e32;--card:#063f9f;--card2:#0752b9;--text:#f5f8fc;--muted:#8fc5ff;--accent:#08aaff;--green:#20c77a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#020b20,#03153b 55%,#020b20);color:var(--text);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;padding:22px 16px calc(28px + env(safe-area-inset-bottom))}
+.wrap{max-width:520px;margin:auto}.brand{display:flex;align-items:center;gap:13px;margin:8px 2px 22px}.logo{width:58px;height:58px;border-radius:17px;background:linear-gradient(145deg,#08baff,#0060ed);display:grid;place-items:center;font-size:28px;font-weight:800;box-shadow:0 8px 24px #1676d544}.brand h1{font-size:19px;margin:0;font-weight:800;letter-spacing:.2px}.brand p{margin:3px 0 0;color:var(--muted);font-size:13px;letter-spacing:1.3px}.tag{margin-left:auto;color:#18d889;background:#063b2b;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.balance{background:radial-gradient(circle at 86% 45%,#0756c8 0,#063b96 35%,#03245d 100%);border:1px solid #087cff;border-radius:25px;padding:22px;margin-bottom:18px;box-shadow:0 16px 36px #0005}.eyebrow{font-size:12px;color:#9acbff;letter-spacing:.8px}.amount{font-size:clamp(34px,9vw,46px);font-weight:800;margin:10px 0 8px;letter-spacing:-1px}.network{color:#9acbff;font-size:13px;display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#f2b544;display:inline-block}.notice{font-size:12px;color:#90a8c4;margin:12px 2px 20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.action{border:1px solid #31577e;background:linear-gradient(145deg,#244a73,#1b3b5e);border-radius:20px;min-height:142px;padding:20px 12px;color:white;text-align:center;font:inherit;font-weight:750;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:13px;box-shadow:0 8px 20px #0002;cursor:pointer;transition:transform .12s,border-color .12s}.action:active{transform:scale(.97)}.action:focus-visible{outline:3px solid #71bdff;outline-offset:3px}.emoji{font-size:34px;line-height:1}.label{font-size:17px}.foot{text-align:center;color:#7dbaff;font-size:11px;letter-spacing:.8px;margin:25px 0 8px}
+.overlay{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.overlay.show{display:flex}.dialog{max-width:360px;width:100%;background:#061b42;border:1px solid #087cff;border-radius:22px;padding:24px;text-align:center;box-shadow:0 20px 60px #0008}.dialog h2{margin:0 0 9px;font-size:20px}.dialog p{color:#b6c9dd;font-size:14px;margin:0 0 20px}.close{border:0;background:#087cff;color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px}
+@media(min-width:460px){.action{min-height:155px}.label{font-size:18px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="brand">
+    <div class="logo" aria-hidden="true">G</div>
+    <div><h1>GLOBAL BUSINESS</h1><p>WALLET</p></div>
+    <span class="tag">DEMO</span>
+  </header>
+  <section class="balance" aria-label="Wallet balance">
+    <div class="eyebrow">TOTAL WALLET BALANCE (USD)</div>
+    <div class="amount">$0.00 USD</div>
+    <div class="network"><span class="dot"></span> TON Network · Not yet connected</div>
+  </section>
+  <div class="notice">Illustrative interface only · Not connected to a live wallet or actual balance.</div>
+  <section class="grid" aria-label="Wallet actions">
+    <button class="action" data-action="My Wallet"><span class="emoji">💳</span><span class="label">My Wallet</span></button>
+    <button class="action" data-action="Deposit"><span class="emoji">💰</span><span class="label">Deposit</span></button>
+    <button class="action" data-action="Withdraw"><span class="emoji">📤</span><span class="label">Withdraw</span></button>
+    <button class="action" data-action="History"><span class="emoji">📜</span><span class="label">History</span></button>
+    <button class="action" data-action="Exchange"><span class="emoji">🔄</span><span class="label">Exchange</span></button>
+    <button class="action" data-action="Support"><span class="emoji">☎️</span><span class="label">Support</span></button>
+  </section>
+  <footer class="foot">GLOBAL BUSINESS WALLET · TON NETWORK</footer>
+</main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+  <div class="dialog"><h2 id="dialogTitle">Connect wallet backend</h2><p id="dialogText">This is a visual prototype. This action needs to be wired to your existing Telegram bot flow or secure wallet backend before it can move funds or display real account data.</p><button class="close" id="close">Got it</button></div>
+</div>
+<script>
+(function(){
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#0d1729');tg.setBackgroundColor('#08111f')}catch(e){}}
+ const overlay=document.getElementById('overlay'), title=document.getElementById('dialogTitle'), text=document.getElementById('dialogText');
+ document.querySelectorAll('[data-action]').forEach(btn=>btn.addEventListener('click',()=>{
+   title.textContent=btn.dataset.action;
+   text.textContent='Prototype button selected. To make '+btn.dataset.action+' work, connect this action to the corresponding existing GLOBAL BUSINESS WALLET flow or secure backend. No transaction is performed here.';
+   overlay.classList.add('show');
+   if(tg&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred('light');
+ }));
+ document.getElementById('close').addEventListener('click',()=>overlay.classList.remove('show'));
+ overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.classList.remove('show')});
+})();
+</script>
+</body>
+</html>
